@@ -1,0 +1,10 @@
+﻿Método;Treino;Teste;N treino;N teste;Grau;MAE;RMSE;R2;Observações
+Linear;70%;30%;3360;1441;1;0,0657912362903171;0,10024251089066179;0,9870870076251974;"X = 4 numéricas + 3 categóricas; imputação pela mediana do produto no treino (232 no treino, 100 no teste); semente 42"
+Polinomial;70%;30%;3360;1441;3;0,06418146281515946;0,0951397937476644;0,9883681864283024;"Grau 3 escolhido por validação cruzada (5 folds) no treino; X = 4 numéricas + 3 categóricas; imputação pela mediana do produto no treino (232 no treino, 100 no teste); semente 42"
+Linear (baseline temporal);70%;30%;3360;1441;1;0,1795022029338586;0,23331373301365319;0,9300474377493497;"Referência: reta preço x tempo por produto, ajustada só no treino; semente 42"
+Linear;75%;25%;3600;1201;1;0,06330235552390998;0,09640900882339316;0,9879311352827669;"X = 4 numéricas + 3 categóricas; imputação pela mediana do produto no treino (221 no treino, 78 no teste); semente 42"
+Polinomial;75%;25%;3600;1201;3;0,061788181271759945;0,09130044931635461;0,989176268433417;"Grau 3 escolhido por validação cruzada (5 folds) no treino; X = 4 numéricas + 3 categóricas; imputação pela mediana do produto no treino (221 no treino, 78 no teste); semente 42"
+Linear (baseline temporal);75%;25%;3600;1201;1;0,17893414845413402;0,2318423793438471;0,9302062017390271;"Referência: reta preço x tempo por produto, ajustada só no treino; semente 42"
+Linear;80%;20%;3840;961;1;0,06280402477131038;0,0973941445794925;0,9876514974836549;"X = 4 numéricas + 3 categóricas; imputação pela mediana do produto no treino (211 no treino, 59 no teste); semente 42"
+Polinomial;80%;20%;3840;961;3;0,061533251687615774;0,09287820205763452;0,9887700919836419;"Grau 3 escolhido por validação cruzada (5 folds) no treino; X = 4 numéricas + 3 categóricas; imputação pela mediana do produto no treino (211 no treino, 59 no teste); semente 42"
+Linear (baseline temporal);80%;20%;3840;961;1;0,18008635612113752;0,23425263957174636;0,9285639247546132;"Referência: reta preço x tempo por produto, ajustada só no treino; semente 42"
