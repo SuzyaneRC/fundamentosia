@@ -1,0 +1,28 @@
+﻿tipo;divisao;referencia;metodo_a;metodo_b;semente_a;semente_b;avaliados_em_comum;alertas_em_comum;uniao_alertas;concordancia;jaccard
+entre métodos;70_30;70_30;Isolation Forest;K-Means;42;42;1341;51;103;0,96122297;0,49514563
+entre métodos;70_30;70_30;Isolation Forest;K-Means;43;43;1341;55;100;0,96644295;0,55000000
+entre sementes;70_30;70_30;Isolation Forest;Isolation Forest;43;42;1341;68;84;0,98806861;0,80952381
+entre sementes;70_30;70_30;K-Means;K-Means;43;42;1341;77;80;0,99776286;0,96250000
+entre métodos;70_30;70_30;Isolation Forest;K-Means;44;44;1341;54;101;0,96495153;0,53465347
+entre sementes;70_30;70_30;Isolation Forest;Isolation Forest;44;42;1341;67;84;0,98732289;0,79761905
+entre sementes;70_30;70_30;K-Means;K-Means;44;42;1341;77;81;0,99701715;0,95061728
+entre métodos;75_25;75_25;Isolation Forest;K-Means;42;42;1123;33;90;0,94924310;0,36666667
+entre métodos;75_25;75_25;Isolation Forest;K-Means;43;43;1123;40;85;0,95992876;0,47058824
+entre sementes;75_25;75_25;Isolation Forest;Isolation Forest;43;42;1123;49;66;0,98486198;0,74242424
+entre sementes;75_25;75_25;K-Means;K-Means;43;42;1123;63;70;0,99376670;0,90000000
+entre métodos;75_25;75_25;Isolation Forest;K-Means;44;44;1123;37;84;0,95814782;0,44047619
+entre sementes;75_25;75_25;Isolation Forest;Isolation Forest;44;42;1123;46;66;0,98219056;0,69696970
+entre sementes;75_25;75_25;K-Means;K-Means;44;42;1123;66;66;1,00000000;1,00000000
+entre métodos;80_20;80_20;Isolation Forest;K-Means;42;42;902;33;83;0,94456763;0,39759036
+entre métodos;80_20;80_20;Isolation Forest;K-Means;43;43;902;33;76;0,95232816;0,43421053
+entre sementes;80_20;80_20;Isolation Forest;Isolation Forest;43;42;902;44;58;0,98447894;0,75862069
+entre sementes;80_20;80_20;K-Means;K-Means;43;42;902;60;63;0,99667406;0,95238095
+entre métodos;80_20;80_20;Isolation Forest;K-Means;44;44;902;33;78;0,95011086;0,42307692
+entre sementes;80_20;80_20;Isolation Forest;Isolation Forest;44;42;902;41;64;0,97450111;0,64062500
+entre sementes;80_20;80_20;K-Means;K-Means;44;42;902;59;63;0,99556541;0,93650794
+entre divisões;70_30;75_25;Isolation Forest;Isolation Forest;42;42;1114;49;68;0,98294434;0,72058824
+entre divisões;70_30;75_25;K-Means;K-Means;42;42;1114;47;83;0,96768402;0,56626506
+entre divisões;70_30;80_20;Isolation Forest;Isolation Forest;42;42;888;39;62;0,97409910;0,62903226
+entre divisões;70_30;80_20;K-Means;K-Means;42;42;888;38;75;0,95833333;0,50666667
+entre divisões;75_25;80_20;Isolation Forest;Isolation Forest;42;42;896;44;56;0,98660714;0,78571429
+entre divisões;75_25;80_20;K-Means;K-Means;42;42;896;52;64;0,98660714;0,81250000

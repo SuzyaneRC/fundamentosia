@@ -27,7 +27,7 @@ N_ESTIMATORS = 100
 RANDOM_STATE = 42
 
 
-def executar_isolation_forest(x_scaled, contamination=CONTAMINACAO):
+def executar_isolation_forest(x_scaled, contamination=CONTAMINACAO, *, random_state=RANDOM_STATE):
     """Ajusta o modelo e devolve (modelo, sinalizações, pontuações).
 
     A pontuação é invertida para que um valor maior signifique mais atípico.
@@ -35,7 +35,7 @@ def executar_isolation_forest(x_scaled, contamination=CONTAMINACAO):
     modelo = IsolationForest(
         n_estimators=N_ESTIMATORS,
         contamination=contamination,
-        random_state=RANDOM_STATE,
+        random_state=random_state,
     )
     predicoes = modelo.fit_predict(x_scaled)
     scores = -modelo.score_samples(x_scaled)

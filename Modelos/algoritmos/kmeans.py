@@ -24,11 +24,11 @@ PERCENTIL_ANOMALIA = 0.95
 RANDOM_STATE = 42
 
 
-def executar_kmeans(x_scaled, n_clusters=N_CLUSTERS, percentil=PERCENTIL_ANOMALIA):
+def executar_kmeans(x_scaled, n_clusters=N_CLUSTERS, percentil=PERCENTIL_ANOMALIA, *, random_state=RANDOM_STATE):
     """Devolve (modelo, grupo de cada registro, pontuações, sinalizações, limite)."""
     modelo = KMeans(
         n_clusters=n_clusters,
-        random_state=RANDOM_STATE,
+        random_state=random_state,
         n_init=10,
     )
     clusters = modelo.fit_predict(x_scaled)
