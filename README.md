@@ -12,7 +12,7 @@ Quando há repetição do mesmo posto, produto e data, a limpeza mantém a prime
 
 ## Preparação do ambiente
 
-Requisitos: Python 3.10+, pandas, numpy, scikit-learn; Node.js 20.19+ ou 22.12+ para o painel.
+Requisitos: Python 3.10+, pandas, numpy, scikit-learn, matplotlib (gráficos dos experimentos); Node.js 20.19+ ou 22.12+ para o painel.
 
 Clone o projeto e crie um ambiente virtual na raiz do repositório:
 
@@ -25,7 +25,7 @@ python -m venv .venv
 No Windows, os comandos abaixo usam diretamente o Python do ambiente virtual, sem depender da ativação pelo PowerShell:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install pandas numpy scikit-learn
+.\.venv\Scripts\python.exe -m pip install pandas numpy scikit-learn matplotlib
 .\.venv\Scripts\python.exe executar_pipeline.py
 ```
 
@@ -33,7 +33,7 @@ No Linux ou macOS:
 
 ```bash
 source .venv/bin/activate
-python -m pip install pandas numpy scikit-learn
+python -m pip install pandas numpy scikit-learn matplotlib
 python executar_pipeline.py
 ```
 
