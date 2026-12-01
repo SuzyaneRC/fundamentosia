@@ -43,6 +43,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { loadFuelRecords, methodKeys, methodLabels, type FuelRecord } from '@/lib/fuel-data'
 import { MethodComparison } from '@/components/method-comparison'
+import { ExperimentResultsSection } from '@/components/experiment-results'
 import { RecordReview } from '@/components/record-review'
 import { ReviewProvider } from '@/lib/reviews'
 import { useReviews, recordKey, reviewLabels, fingerprint } from '@/lib/review-store'
@@ -501,6 +502,7 @@ function App({ fuelRecords }: { fuelRecords: FuelRecord[] }) {
               </div>
 
               <MethodComparison records={filtered} />
+              <ExperimentResultsSection />
               {/* Tabela completa com paginação e exportação dos dados filtrados. */}
               <Card>
                 <CardHeader className="flex-row items-start justify-between gap-4 space-y-0">
