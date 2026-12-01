@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { Bar, BarChart, CartesianGrid, Cell, LabelList, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -21,6 +21,9 @@ const decimal = (value: number | null, digits = 3) =>
   value === null || Number.isNaN(value) ? 'N/D' : value.toLocaleString('pt-BR', { minimumFractionDigits: digits, maximumFractionDigits: digits })
 const currency = (value: number) => `R$ ${decimal(value, 4)}`
 const integer = (value: number) => (Number.isNaN(value) ? 'N/D' : value.toLocaleString('pt-BR'))
+
+const alertCount = (count: number | null, rate: number | null) =>
+  count === null || rate === null ? 'N/D' : `${integer(count)} (${decimal(rate * 100, 2)}%)`
 
 function ConfusionMatrix({ result }: { result: ClassificationResult }) {
   const max = Math.max(result.tn, result.fp, result.fn, result.tp, 1)
@@ -70,6 +73,12 @@ export function ExperimentResultsSection() {
     return () => controller.abort()
   }, [])
 
+  useEffect(() => {
+    if (data && window.location.hash === '#resultados-pessoa4') {
+      document.getElementById('resultados-pessoa4')?.scrollIntoView()
+    }
+  }, [data])
+
   const header = (
     <CardHeader>
       <div className="flex flex-wrap items-center gap-2">
@@ -78,7 +87,7 @@ export function ExperimentResultsSection() {
       </div>
       <CardDescription>
         Treino e teste sorteados com <code>train_test_split</code> (semente 42) nas proporções 70/30, 75/25 e 80/20.
-        O preço do dia nunca entra como variável explicativa.
+        Para prever preços, o valor observado é o alvo. Os detectores usam esse valor para identificar preços atípicos.
       </CardDescription>
     </CardHeader>
   )
@@ -235,10 +244,67 @@ export function ExperimentResultsSection() {
           </p>
         </section>
 
+        <section id="resultados-pessoa4" className="space-y-4 scroll-mt-4" aria-labelledby="exp-random-forest">
+          <div>
+            <h3 id="exp-random-forest" className="text-base font-semibold">Random Forest: erro médio por protocolo</h3>
+            <p className="text-xs text-muted-foreground">MAE em reais. O teste temporal avalia coletas posteriores às de treino e calibração.</p>
+          </div>
+          <div className="h-60" aria-label="Gráfico do erro médio do Random Forest por protocolo">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={data.forestMae} margin={{ top: 22, right: 8, left: -4, bottom: 0 }}>
+                <CartesianGrid vertical={false} stroke="#e7e9e8" />
+                <XAxis dataKey="protocol" tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: '#66706d' }} />
+                <YAxis width={62} tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: '#66706d' }}
+                  tickFormatter={(v) => `R$ ${decimal(Number(v), 2)}`} />
+                <Tooltip formatter={(value) => currency(Number(value))} />
+                <Bar dataKey="mae" name="MAE" radius={[4, 4, 0, 0]} isAnimationActive={false}>
+                  {data.forestMae.map((row) => (
+                    <Cell key={row.protocol} fill={row.protocol === 'Teste temporal' ? '#d48a19' : '#087f6f'} />
+                  ))}
+                  <LabelList dataKey="mae" position="top" fontSize={10} formatter={(value) => currency(Number(value))} />
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+          <ul className="sr-only">
+            {data.forestMae.map((row) => (
+              <li key={row.protocol}>{row.protocol}: MAE de {currency(row.mae)} em {integer(row.evaluated)} registros.</li>
+            ))}
+          </ul>
+
+          <div>
+            <h3 id="exp-alertas" className="text-base font-semibold">Isolation Forest e K-Means: alertas por divisão</h3>
+            <p className="text-xs text-muted-foreground">Semente 42. As porcentagens indicam a parcela dos registros avaliados que cada modelo sinalizou.</p>
+          </div>
+          <Table aria-labelledby="exp-alertas">
+            <TableHeader>
+              <TableRow>
+                <TableHead>Divisão</TableHead>
+                <TableHead>Avaliados por ambos</TableHead>
+                <TableHead>Isolation Forest</TableHead>
+                <TableHead>K-Means</TableHead>
+                <TableHead>Alertas em comum</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {data.detectorAlerts.map((row) => (
+                <TableRow key={row.division}>
+                  <TableCell>{row.division}</TableCell>
+                  <TableCell>{integer(row.evaluated)}</TableCell>
+                  <TableCell>{alertCount(row.isolationAlerts, row.isolationRate)}</TableCell>
+                  <TableCell>{alertCount(row.kmeansAlerts, row.kmeansRate)}</TableCell>
+                  <TableCell>{integer(row.sharedAlerts)}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+          <p className="text-xs text-muted-foreground">Os alertas indicam registros para revisão. A confirmação de uma anomalia depende de evidências sobre o caso.</p>
+        </section>
+
         <p className="border-t pt-4 text-xs leading-5 text-muted-foreground">
           A divisão aleatória coloca coletas do mesmo posto e de datas próximas tanto no treino quanto no teste, o que tende
           a deixar os resultados otimistas. Para prever preços futuros, a referência continua sendo a avaliação temporal do
-          Random Forest, na seção acima.
+          Random Forest, mostrada no gráfico.
         </p>
       </CardContent>
     </Card>

@@ -10,6 +10,9 @@ import regressionUrl from '../../../experimentos/regressao/metricas_regressao.cs
 import overfittingUrl from '../../../experimentos/regressao/sobreajuste_grau_polinomial.csv?url'
 import classificationUrl from '../../../experimentos/classificacao/metricas_classificacao.csv?url'
 
+import methodsUrl from '../../../experimentos/pessoa4/metricas.csv?url'
+import agreementUrl from '../../../experimentos/pessoa4/concordancia_estabilidade.csv?url'
+
 type Row = Record<string, string | undefined>
 
 export type Division = { name: string; train: number; test: number; total: number; seed: string }
@@ -62,6 +65,16 @@ export type ExperimentResults = {
   regression: RegressionResult[]
   overfitting: OverfittingResult[]
   classification: ClassificationResult[]
+  forestMae: { protocol: string; mae: number; evaluated: number }[]
+  detectorAlerts: {
+    division: string
+    evaluated: number
+    sharedAlerts: number
+    isolationAlerts: number | null
+    isolationRate: number | null
+    kmeansAlerts: number | null
+    kmeansRate: number | null
+  }[]
 }
 
 // CSVs do Python: separador ";" e vírgula decimal.
@@ -101,14 +114,40 @@ async function loadCsv(url: string, required: string[], signal?: AbortSignal) {
 }
 
 export async function loadExperimentResults(signal?: AbortSignal): Promise<ExperimentResults> {
-  const [divisions, regression, overfitting, classification] = await Promise.all([
+  const [divisions, regression, overfitting, classification, methods, agreement] = await Promise.all([
     loadCsv(divisionsUrl, ['percentual_treino', 'percentual_teste', 'n_treino', 'n_teste'], signal),
     loadCsv(regressionUrl, ['Método', 'Treino', 'Teste', 'MAE', 'RMSE', 'R2'], signal),
     loadCsv(overfittingUrl, ['Divisão', 'Grau', 'RMSE treino', 'RMSE teste', 'Escolhido'], signal),
     loadCsv(classificationUrl, ['Método', 'Treino', 'Teste', 'Acurácia', 'Precisão', 'Recall', 'F1', 'VN', 'FP', 'FN', 'VP'], signal),
+    loadCsv(methodsUrl, ['protocolo', 'divisao', 'metodo', 'semente_modelo', 'mae', 'avaliados', 'sinalizados', 'taxa_sinalizacao'], signal),
+    loadCsv(agreementUrl, ['tipo', 'divisao', 'semente_a', 'semente_b', 'avaliados_em_comum', 'alertas_em_comum'], signal),
   ])
 
+  const reference = methods.filter((r) => r.semente_modelo === '42')
+  const detector = (row: Row, method: string) =>
+    reference.find((r) => r.protocolo === 'aleatório' && r.divisao === row.divisao && r.metodo === method)
+
   return {
+    forestMae: reference.filter((r) => r.metodo === 'Random Forest Regressor').map((r) => ({
+      protocol: r.protocolo === 'temporal' ? 'Teste temporal' : (r.divisao ?? '').replace('_', '/'),
+      mae: num(r.mae),
+      evaluated: num(r.avaliados),
+    })),
+    detectorAlerts: agreement
+      .filter((r) => r.tipo === 'entre métodos' && r.semente_a === '42' && r.semente_b === '42')
+      .map((r) => {
+        const isolation = detector(r, 'Isolation Forest')
+        const kmeans = detector(r, 'K-Means')
+        return {
+          division: (r.divisao ?? '').replace('_', '/'),
+          evaluated: num(r.avaliados_em_comum),
+          sharedAlerts: num(r.alertas_em_comum),
+          isolationAlerts: optionalNum(isolation?.sinalizados),
+          isolationRate: optionalNum(isolation?.taxa_sinalizacao),
+          kmeansAlerts: optionalNum(kmeans?.sinalizados),
+          kmeansRate: optionalNum(kmeans?.taxa_sinalizacao),
+        }
+      }),
     divisions: divisions.map((r) => ({
       name: divisionName(r.percentual_treino, r.percentual_teste),
       train: num(r.n_treino),
