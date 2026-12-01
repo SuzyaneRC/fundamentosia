@@ -26,6 +26,12 @@ for (const config of [
   // Confere população comum, filtro de sinalizações, exportação e persistência da revisão.
   await page.goto(process.env.PREVIEW_URL ?? 'http://127.0.0.1:5173/', { waitUntil: 'domcontentloaded', timeout: 60000 })
   await page.getByText('Comparação entre métodos', { exact: true }).waitFor()
+  // Experimentos por divisão: carregam dos CSVs e o seletor troca as matrizes de confusão.
+  await page.getByText('Matrizes de confusão no teste (70/30)', { exact: true }).waitFor()
+  await page.getByRole('button', { name: '80/20', exact: true }).click()
+  await page.getByText('Matrizes de confusão no teste (80/20)', { exact: true }).waitFor()
+  assert.equal(await page.getByRole('figure', { name: /Matriz de confusão/ }).count(), 2)
+  await page.getByRole('button', { name: '70/30', exact: true }).click()
   const commonPopulation = page.getByRole('checkbox', { name: /Comparar somente/ })
   const commonCount = (await commonPopulation.locator('..').textContent()).match(/somente os ([\d.]+)/)[1]
   await commonPopulation.check()

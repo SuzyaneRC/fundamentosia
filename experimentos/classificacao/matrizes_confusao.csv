@@ -1,0 +1,10 @@
+﻿Método;Divisão;Treino;Teste;N teste;VN;FP;FN;VP
+Logística;70/30;70%;30%;1420;1287;12;51;70
+Referência: classe majoritária;70/30;70%;30%;1420;1299;0;121;0
+Referência: regra simples;70/30;70%;30%;1420;1231;68;39;82
+Logística;75/25;75%;25%;1182;1076;8;36;62
+Referência: classe majoritária;75/25;75%;25%;1182;1084;0;98;0
+Referência: regra simples;75/25;75%;25%;1182;1040;44;25;73
+Logística;80/20;80%;20%;943;863;4;26;50
+Referência: classe majoritária;80/20;80%;20%;943;867;0;76;0
+Referência: regra simples;80/20;80%;20%;943;830;37;19;57
